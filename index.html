@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Defxon - Clasificador de Precios</title>
+<meta name="description" content="Ayúdanos a clasificar nuestras opiniones sobre los precios.">
+<meta property="og:title" content="Defxon - Clasificador de Precios">
+<meta property="og:description" content="Ayúdanos a clasificar nuestras opiniones sobre los precios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://defxon.com/">
+<meta property="og:image" content="https://defxon.com/logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+  body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+    text-align: center; 
+    padding: 20px; 
+    background: #f4f7f6; 
+  }
+  h1 { color: #333; }
+  .botones { 
+    display: flex; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    margin: 30px 0; 
+  }
+  button { 
+    padding: 15px 25px; 
+    font-size: 16px; 
+    font-weight: bold;
+    border: none; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    background-color: #007bff; 
+    color: white; 
+    transition: all 0.2s; 
+    box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+  }
+  button:hover { 
+    background-color: #0056b3; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,123,255,0.4);
+  }
+
+  /* --- NUEVOS ESTILOS PARA LOS DISPLAYS --- */
+  .displays-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .display-box {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    padding: 20px;
+    width: 200px;
+    text-align: center;
+  }
+  .display-box h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #555;
+    font-weight: 600;
+  }
+  .display-box p.count {
+    font-size: 42px;
+    font-weight: bold;
+    color: #007bff;
+    margin: 10px 0;
+  }
+  .display-box p.percent {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+  }
+  /* Estilo especial para el Total */
+  .display-box.total p.count {
+    color: #28a745;
+  }
+  /* --- FIN DE NUEVOS ESTILOS --- */
+
+</style>
+</head>
+<body>
+
+<h1>Clasificador de Opiniones de Precio</h1>
+<p>Presiona el botón según el rango de precio elegido:</p>
+
+<div class="botones">
+  <button onclick="sumar('menos50')">Menos de $50</button>
+  <button onclick="sumar('50a100')">De $50 a $100</button>
+  <button onclick="sumar('100a150')">De $100 a $150</button>
+  <button onclick="sumar('mas200')">Más de $200</button>
+</div>
+
+<div class="displays-container">
+  
+  <div class="display-box total">
+    <h4>Total de Votos</h4>
+    <p class="count" id="total-votos">0</p>
+  </div>
+
+  <div class="display-box">
+    <h4>Menos de $50</h4>
+    <p class="count" id="count-menos50">0</p>
+    <p class="percent" id="percent-menos50">(0.0%)</p>
+  </div>
+  
+  <div class="display-box">
+    <h4>De $50 a $100</h4>
+    <p class="count" id="count-50a100">0</p>
+    <p class="percent" id="percent-50a100">(0.0%)</p>
+  </div>
+
+  <div class="display-box">
+    <h4>De $100 a $150</h4>
+    <p class="count" id="count-100a150">0</p>
+    <p class="percent" id="percent-100a150">(0.0%)</p>
+  </div>
+
+  <div class="display-box">
+    <h4>Más de $200</h4>
+    <p class="count" id="count-mas200">0</p>
+    <p class="percent" id="percent-mas200">(0.0%)</p>
+  </div>
+
+</div>
+<script>
+let conteo = { menos50: 0, 50a100: 0, 100a150: 0, mas200: 0 };
+let total = 0;
+
+function sumar(rango) {
+  conteo[rango]++;
+  total++;
+  mostrarResultados();
+}
+
+function mostrarResultados() {
+  
+  // Calcula porcentajes, con cuidado de no dividir por cero
+  const porcentajes = {
+    menos50: total > 0 ? ((conteo.menos50 / total) * 100).toFixed(1) : '0.0',
+    '50a100': total > 0 ? ((conteo["50a100"] / total) * 100).toFixed(1) : '0.0',
+    '100a150': total > 0 ? ((conteo["100a150"] / total) * 100).toFixed(1) : '0.0',
+    mas200: total > 0 ? ((conteo.mas200 / total) * 100).toFixed(1) : '0.0'
+  };
+
+  // Actualiza el display del TOTAL
+  document.getElementById('total-votos').textContent = total;
+
+  // Actualiza el display 1
+  document.getElementById('count-menos50').textContent = conteo.menos50;
+  document.getElementById('percent-menos50').textContent = `(${porcentajes.menos50}%)`;
+
+  // Actualiza el display 2
+  document.getElementById('count-50a100').textContent = conteo['50a100'];
+  document.getElementById('percent-50a100').textContent = `(${porcentajes['50a100']}%)`;
+
+  // Actualiza el display 3
+  document.getElementById('count-100a150').textContent = conteo['100a150'];
+  document.getElementById('percent-100a150').textContent = `(${porcentajes['100a150']}%)`;
+  
+  // Actualiza el display 4
+  document.getElementById('count-mas200').textContent = conteo.mas200;
+  document.getElementById('percent-mas200').textContent = `(${porcentajes.mas200}%)`;
+}
+</script>
+</body>
+</html>
